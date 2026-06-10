@@ -560,19 +560,21 @@
     `;
   }
 
-  function renderTreeView(treeObj) {
+function renderTreeView(treeObj) {
     const lines = [];
     function walk(node, children, prefix, isLast) {
-      const connector = isLast ? '└─' : '├─';
+      const connector = isLast ? '└─ ' : '├─ ';
       const childKeys = Object.keys(children);
       const isLeaf = childKeys.length === 0;
+      
       lines.push(`
-        <div class="tree-node">
+        <div class="tree-node" style="white-space: pre;">
           <span class="tree-prefix">${esc(prefix)}${prefix ? connector : ''}</span>
           <span class="tree-node-name ${isLeaf && prefix ? 'leaf' : ''}">${esc(node)}</span>
         </div>
       `);
-      const newPrefix = prefix + (isLast ? '&nbsp;&nbsp;&nbsp;' : '│&nbsp;&nbsp;');
+      
+      const newPrefix = prefix + (isLast ? '   ' : '│  ');
       childKeys.forEach((child, i) => {
         walk(child, children[child], newPrefix, i === childKeys.length - 1);
       });
